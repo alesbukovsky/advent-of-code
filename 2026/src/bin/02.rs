@@ -43,12 +43,12 @@ fn main() {
     let path = env::args().nth(1).expect("usage: 02 <data-file>");
     let data = read_data(&path);
 
-    //--- part 1 -------------------------------------------------------------
+    //--- part 1 -----------------------------------------------------------------------------------
 
     let dist = total_dist(&data);
     println!("part 1: {dist}");  // 3880
 
-    //--- part 2 -------------------------------------------------------------
+    //--- part 2 -----------------------------------------------------------------------------------
 
     let mut todo: Vec<char> = data.chars().collect();
     let mut best = String::with_capacity(todo.len());
@@ -65,6 +65,7 @@ fn main() {
 
         best.push(ch);
         pos = waypoint_index(ch);
+        // swap is faster since we don't care about order
         todo.swap_remove(i);
     }
     
